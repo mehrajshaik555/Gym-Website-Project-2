@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Gym</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav h2{
+    color:#ff4d6d;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#ff4d6d;
+}
+
+/* HERO */
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#a1c4fd,#c2e9fb);
+}
+
+.hero h1{
+    font-size:48px;
+    color:#333;
+}
+
+.hero p{
+    margin:10px 0;
+    color:#555;
+}
+
+.hero button{
+    padding:12px 25px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:#ff758f;
+    transform:scale(1.1);
+}
+
+/* SECTION */
+section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+h2{
+    margin-bottom:30px;
+    color:#333;
+}
+
+/* CARDS */
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    width:260px;
+    margin:15px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* PLANS */
+.plans{
+    background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+}
+
+.price{
+    font-size:22px;
+    color:#ff4d6d;
+    margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+    background:#333;
+    color:white;
+    padding:20px;
+}
+
+/* ANIMATION CLASS */
+.show{
+    opacity:1;
+    transform:translateY(0);
+    transition:0.8s;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h2>Fitness Gym</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#plans">Plans</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <h1>Stay Fit, Stay Strong 💪</h1>
+        <p>Welcome to fitness Gym</p>
+        <button onclick="joinNow()">Join Now</button>
+    </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+    <h2>Facilities</h2>
+    <div class="container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">
+            <h3>Modern Equipment</h3>
+            <p>Advanced gym machines.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f">
+            <h3>Cardio Zone</h3>
+            <p>Run, cycle & burn calories.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+            <h3>Weight Training</h3>
+            <p>Build strength & muscle.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2>Services</h2>
+    <div class="container">
+        <div class="card">
+            <h3>Personal Trainer</h3>
+            <p>Expert guidance.</p>
+        </div>
+
+        <div class="card">
+            <h3>Diet Plan</h3>
+            <p>Healthy meal plans.</p>
+        </div>
+
+        <div class="card">
+            <h3>Yoga</h3>
+            <p>Relax & stretch body.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" class="plans">
+    <h2>Membership Plans</h2>
+    <div class="container">
+        <div class="card">
+            <h3>Basic</h3>
+            <p class="price">₹99/month</p>
+        </div>
+
+        <div class="card">
+            <h3>Standard</h3>
+            <p class="price">₹199/3 months</p>
+        </div>
+
+        <div class="card">
+            <h3>Premium</h3>
+            <p class="price">₹499/year</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 fitness Gym | Made by Mehraj Shaik</p>
+</footer>
+
+<script>
+// JOIN BUTTON
+function joinNow(){
+    alert("🔥 Welcome to fitness Gym 💪");
+}
+
+// SCROLL ANIMATION
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 50){
+            card.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
